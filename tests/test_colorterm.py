@@ -19,6 +19,14 @@ def with_stdout(encoding):
     return unittest.mock.patch('sys.stdout', stdout)
 
 @testcase
+def test_no_color():
+    template = '{t.red}{t.bold}error{t.off}'
+    with unittest.mock.patch.dict('os.environ', NO_COLOR='1'):
+        assert_equal(M.format(template), '\33[1merror\33[0m')
+    with unittest.mock.patch.dict('os.environ', NO_COLOR=''):
+        assert_equal(M.format(template), '\33[31m\33[1merror\33[0m')
+
+@testcase
 @with_stdout('UTF-8')
 def test_control_characters():
     def t(s, x):

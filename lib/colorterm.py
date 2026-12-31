@@ -28,6 +28,9 @@ class _seq:
     reverse = '\33[7m'
     unreverse = '\33[27m'
 
+class _monochrome(_seq):
+    black = red = green = yellow = blue = cyan = ''
+
 def print(_s='', **kwargs):
     builtins.print(format(_s, **kwargs))
 
@@ -65,7 +68,7 @@ def _quote(s):
     return str.join('', esc())
 
 def format(_s, **kwargs):
-    kwargs.update(t=_seq)
+    kwargs.update(t=_monochrome if os.environ.get('NO_COLOR') else _seq)
     return _s.format_map({
         key: _quote(value)
         for key, value in kwargs.items()
